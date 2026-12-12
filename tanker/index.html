@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tanker (N) Endorsement — Free Sample</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#17202a;--muted:#586574;--line:#d5dde5;--bg:#f4f7fa;--card:#fff;--accent:#0b6e4f;--good:#16794b;--goodbg:#e9f8ef;--bad:#b42318;--badbg:#fff0ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:.4em 0}h2{margin:.5em 0}.muted{color:var(--muted)}
+.btn{display:block;width:100%;min-height:50px;margin:10px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-weight:750;cursor:pointer;font:inherit}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.opt{display:block;width:100%;min-height:50px;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.qtext{font-size:1.17rem;font-weight:650;margin:12px 0}.progress{color:var(--muted)}
+.feedback{padding:14px;border-radius:10px;margin:12px 0}.feedback.good{background:var(--goodbg);border:1px solid var(--good)}.feedback.bad{background:var(--badbg);border:1px solid var(--bad)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.score{font-size:1.6rem;font-weight:800;text-align:center}.timer{font-weight:800}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const BANK=[{"id": "TNK001", "cat": "Inspecting", "q": "On any tank vehicle, what is the single most important item to check for?", "opts": ["Leaks under and around the vehicle", "Paint damage and surface rust on the tank shell", "Faded lettering on the tank side", "Dust buildup on the tank ladder"], "ans": 0, "why": ["Correct: the manual calls leaks the most important check on all tank vehicles.", "Paint damage matters for upkeep, but it is not the top safety check.", "Faded lettering does not make the load unsafe to move.", "Dust on a ladder is housekeeping, not the critical inspection item."]}, {"id": "TNK006", "cat": "Inspecting", "q": "Before loading, unloading, or moving, the intake, discharge, and cut-off valves must be:", "opts": ["Left open so pressure can escape while driving", "In the correct position for the job", "Painted the same color as the tank", "Checked only by the loading crew"], "ans": 1, "why": ["Open valves can spill product and are never driven with.", "Correct: make sure valves are in the correct position before each step.", "Valve color does not control the liquid.", "The driver must check; it is not only the crew's job."]}, {"id": "TNK022", "cat": "Surge & Handling", "q": "When you come to a stop, liquid in a partially filled tank will:", "opts": ["Surge back and forth in the tank", "Move only toward the rear wall", "Settle instantly and stay still in the tank", "Rise straight up toward the top"], "ans": 0, "why": ["Correct: the manual says it surges back and forth at a stop.", "It moves both ways, not only rearward.", "Liquid keeps moving; it does not settle instantly.", "Surge is horizontal movement, not rising."]}, {"id": "TNK027", "cat": "Surge & Handling", "q": "Tests show tankers can turn over at:", "opts": ["Walking speed on flat ground", "Half the posted curve speed on dry roads only", "Speeds above highway limits only", "The speed limits posted for curves"], "ans": 3, "why": ["Flat ground at walking speed is not the rollover case.", "Half speed is safer; the warning is about posted limits.", "Rollover does not require exceeding highway speed.", "Correct: tankers can roll even at posted curve speeds."]}, {"id": "TNK041", "cat": "Surge & Handling", "q": "When surge pushes your stopped truck on ice, the danger is:", "opts": ["Cracking the tank shell open", "Losing air pressure in brakes", "Stalling the engine at idle", "Rolling into cross traffic"], "ans": 3, "why": ["Shells do not crack from a surge push.", "Air pressure is unrelated to liquid movement.", "Idling engines do not stall from surge.", "Correct: it can shove you into an intersection."]}, {"id": "TNK054", "cat": "Tank Types", "q": "Baffled tanks have bulkheads with:", "opts": ["Holes that let liquid flow through", "Valves that close automatically", "Screens that filter the liquid", "Solid walls with no openings"], "ans": 0, "why": ["Correct: baffles are bulkheads with holes for flow.", "Baffles have no automatic valves.", "Baffles do not filter product.", "Solid walls are bulkheads, not baffles."]}, {"id": "TNK059", "cat": "Tank Types", "q": "In a smooth bore tank, forward-and-back surge is:", "opts": ["Weaker than in a baffled tank", "Very strong with nothing to slow it", "Only a problem when fully loaded", "Stopped by the tank's round shape"], "ans": 1, "why": ["Smooth bore surge is stronger, not weaker.", "Correct: nothing inside slows the flow, so surge is strong.", "Partial loads surge worst, full or not.", "Round shape does not stop surge."]}, {"id": "TNK072", "cat": "Loading & Outage", "q": "The room left for liquid expansion is called:", "opts": ["Bulkhead clearance", "Surge space credit", "Ullage allowance fee", "Outage"], "ans": 3, "why": ["Bulkhead clearance is not expansion room.", "Surge space is not the manual term.", "No such fee term is used.", "Correct: the manual calls that space outage."]}, {"id": "TNK077", "cat": "Loading & Outage", "q": "How much liquid to load depends on expansion, liquid weight, and:", "opts": ["The length of the trip only", "Legal weight limits", "The driver's years of experience", "The color of the product"], "ans": 1, "why": ["Trip length alone does not set the load.", "Correct: legal limits are the third factor named.", "Experience does not change legal limits.", "Product color does not set quantity."]}, {"id": "TNK088", "cat": "Safe Driving", "q": "The correct way through a curve in a tanker is:", "opts": ["Coast through in neutral gear", "Slow before it, accelerate slightly through", "Speed up entering, brake exiting", "Brake hard in the middle of it"], "ans": 1, "why": ["Neutral coasting gives up control.", "Correct: slow before curves, then accelerate slightly through.", "Entering fast is the rollover setup.", "Mid-curve braking shifts liquid and risks rollover."]}];
+const SAMPLE=true;
+const NEED={"Inspecting":4,"Surge & Handling":6,"Tank Types":4,"Loading & Outage":3,"Safe Driving":3};
+const app=document.getElementById('app');
+let mode=null,queue=[],idx=0,answers=[],timer=null,secondsLeft=0,misses=[];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function home(){
+ clearInterval(timer);
+ let best=localStorage.getItem('tanker-best');
+ app.innerHTML=`<div class="card"><h1>Tanker (N) Endorsement Trainer</h1>
+ <p>Built to Section 8 (Tank Vehicles) of the CDL manual — inspecting, surge, baffles and bulkheads, outage and loading, safe driving. Original practice questions, not real test questions.</p>
+ <p class="muted">Real test: 20 questions, 16 correct (80%) to pass. ${SAMPLE?'This free sample has 10 questions.':'This trainer has 100 questions.'} ${best?('Your best pre-test: '+esc(best)+'/20.'):''}</p>
+ ${SAMPLE?`<button class="btn" onclick="startSample()">Start the 10-question sample</button>`:
+ `<button class="btn" onclick="startPretest()">Timed pre-test — 20 questions, 20 minutes<span style="display:block;font-weight:400">Scored like the real test: 16 of 20 to pass</span></button>
+ <button class="btn btn-ghost" onclick="startPractice()">Practice all 100 questions</button>
+ ${Object.keys(NEED).map(c=>`<button class="btn btn-ghost" onclick="startCat('${c}')">${c} practice</button>`).join('')}`}
+ </div>`;
+}
+function startSample(){mode='sample';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startPractice(){mode='practice';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startCat(c){mode='practice';queue=shuffle(BANK.filter(b=>b.cat===c));idx=0;answers=[];showQ()}
+function startPretest(){
+ mode='pretest';queue=[];
+ for(const c in NEED){queue=queue.concat(shuffle(BANK.filter(b=>b.cat===c)).slice(0,NEED[c]))}
+ queue=shuffle(queue);idx=0;answers=[];secondsLeft=20*60;
+ clearInterval(timer);timer=setInterval(()=>{secondsLeft--;let t=document.getElementById('timer');if(t)t.textContent=fmt(secondsLeft);if(secondsLeft<=0){clearInterval(timer);finish()}},1000);
+ showQ();
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function showQ(){
+ if(idx>=queue.length)return finish();
+ const b=queue[idx];
+ app.innerHTML=`<div class="card"><div class="progress">${mode==='pretest'?'Pre-test':'Practice'} · Question ${idx+1} of ${queue.length} · ${esc(b.cat)} ${mode==='pretest'?'· <span class="timer" id="timer">'+fmt(secondsLeft)+'</span>':''}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,j)=>`<button class="opt" onclick="pick(${j})"><b>${'ABCD'[j]}.</b> ${esc(o)}</button>`).join('')}
+ </div>`;
+}
+function pick(j){
+ const b=queue[idx];answers.push({b,picked:j});
+ if(mode==='pretest'){idx++;showQ();return}
+ const right=j===b.ans;
+ app.innerHTML=`<div class="card"><div class="progress">Question ${idx+1} of ${queue.length} · ${esc(b.cat)}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,k)=>`<button class="opt ${k===b.ans?'correct':(k===j?'wrong':'')}" disabled><b>${'ABCD'[k]}.</b> ${esc(o)}</button>`).join('')}
+ <div class="feedback ${right?'good':'bad'}"><b>${right?'Correct.':'Not quite — correct answer is '+'ABCD'[b.ans]+'.'}</b>
+ ${b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>
+ <button class="btn" onclick="idx++;showQ()">${idx+1>=queue.length?'See results':'Next question'}</button></div>`;
+}
+function finish(){
+ clearInterval(timer);
+ const done=answers.length,score=answers.filter(a=>a.picked===a.b.ans).length;
+ misses=answers.filter(a=>a.picked!==a.b.ans);
+ if(mode==='pretest'){let best=+localStorage.getItem('tanker-best')||0;if(score>best)localStorage.setItem('tanker-best',score)}
+ let cats={};
+ answers.forEach(a=>{cats[a.b.cat]=cats[a.b.cat]||[0,0];cats[a.b.cat][1]++;if(a.picked===a.b.ans)cats[a.b.cat][0]++});
+ app.innerHTML=`<div class="card"><div class="score">${score} / ${done}</div>
+ <p style="text-align:center">${mode==='pretest'?(score>=16?'Passing score — 16 of 20 is the real pass line.':'Below the pass line — 16 of 20 needed. Review your misses below.'):'Practice complete.'}</p>
+ <table><tr><th>Category</th><th>Score</th></tr>
+ ${Object.keys(cats).map(c=>`<tr><td>${esc(c)}</td><td>${cats[c][0]} / ${cats[c][1]}</td></tr>`).join('')}</table>
+ ${misses.length?`<button class="btn" onclick="retryMisses()">Retry my ${misses.length} missed question${misses.length>1?'s':''}</button>`:''}
+ <button class="btn btn-ghost" onclick="home()">Back to start</button></div>
+ ${misses.map(a=>`<div class="card"><div class="progress">${esc(a.b.cat)}</div><div class="qtext">${esc(a.b.q)}</div>
+ <p>You picked <b>${'ABCD'[a.picked]}. ${esc(a.b.opts[a.picked])}</b><br>Correct: <b>${'ABCD'[a.b.ans]}. ${esc(a.b.opts[a.b.ans])}</b></p>
+ ${a.b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>`).join('')}`;
+}
+function retryMisses(){mode='practice';queue=shuffle(misses.map(a=>a.b));idx=0;answers=[];showQ()}
+home();
+</script></body></html>
