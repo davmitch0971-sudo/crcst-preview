@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Passenger (P) Endorsement — Free Sample</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#17202a;--muted:#586574;--line:#d5dde5;--bg:#f4f7fa;--card:#fff;--accent:#0b6e4f;--good:#16794b;--goodbg:#e9f8ef;--bad:#b42318;--badbg:#fff0ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:.4em 0}h2{margin:.5em 0}.muted{color:var(--muted)}
+.btn{display:block;width:100%;min-height:50px;margin:10px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-weight:750;cursor:pointer;font:inherit}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.opt{display:block;width:100%;min-height:50px;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.qtext{font-size:1.17rem;font-weight:650;margin:12px 0}.progress{color:var(--muted)}
+.feedback{padding:14px;border-radius:10px;margin:12px 0}.feedback.good{background:var(--goodbg);border:1px solid var(--good)}.feedback.bad{background:var(--badbg);border:1px solid var(--bad)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.score{font-size:1.6rem;font-weight:800;text-align:center}.timer{font-weight:800}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const BANK=[{"cat": "Inspection", "q": "Before driving your bus, whose inspection report must you review?", "opts": ["The previous driver's inspection report", "The dispatcher's trip sheet for the day", "The mechanic's monthly shop report", "The last passenger's comment card"], "ans": 0, "why": ["Correct: You must review the previous driver's inspection report before driving.", "No. You must review the previous driver's inspection report before driving.", "No. You must review the previous driver's inspection report before driving.", "No. You must review the previous driver's inspection report before driving."]}, {"cat": "Inspection", "q": "Access panels you close before driving may cover:", "opts": ["Only the driver's personal locker", "Only the fare box and ticket stock", "Baggage, restroom service, or engine areas", "Only the roof-mounted air conditioner as a general practice"], "ans": 2, "why": ["No. Access panels include baggage, restroom service, and engine panels.", "No. Access panels include baggage, restroom service, and engine panels.", "Correct: Access panels include baggage, restroom service, and engine panels.", "No. Access panels include baggage, restroom service, and engine panels."]}, {"cat": "Loading & Hazmat", "q": "Baggage and freight must be secured so the driver can:", "opts": ["Reach the fare box without standing", "See the destination sign clearly", "Hear the restroom buzzer better", "Move freely and easily in the bus"], "ans": 3, "why": ["No. Secure baggage so the driver can move freely and easily.", "No. Secure baggage so the driver can move freely and easily.", "No. Secure baggage so the driver can move freely and easily.", "Correct: Secure baggage so the driver can move freely and easily."]}, {"cat": "Loading & Hazmat", "q": "The most solid Class 6 poison a bus may carry is:", "opts": ["500 pounds if properly labeled", "250 pounds in the baggage bay", "100 pounds, and never more than that", "No limit if sealed in drums"], "ans": 2, "why": ["No. Buses must never carry more than 100 pounds of solid Class 6 poisons.", "No. Buses must never carry more than 100 pounds of solid Class 6 poisons.", "Correct: Buses must never carry more than 100 pounds of solid Class 6 poisons.", "No. Buses must never carry more than 100 pounds of solid Class 6 poisons."]}, {"cat": "On the Road", "q": "Explaining passenger rules at the start of the trip helps to:", "opts": ["Shorten the trip by several minutes", "Avoid trouble later during the trip", "Sell more tickets at the next stop", "Reduce fuel use on the highway"], "ans": 1, "why": ["No. Explaining rules at the start helps avoid trouble later.", "Correct: Explaining rules at the start helps avoid trouble later.", "No. Explaining rules at the start helps avoid trouble later.", "No. Explaining rules at the start helps avoid trouble later."]}, {"cat": "On the Road", "q": "School and mass transit buses sometimes scrape mirrors or hit vehicles when:", "opts": ["Pulling out from a bus stop", "Backing into the terminal bay", "Driving through a toll plaza", "Parking at a shopping center"], "ans": 0, "why": ["Correct: Buses scrape mirrors or hit passing vehicles pulling out from stops.", "No. Buses scrape mirrors or hit passing vehicles pulling out from stops.", "No. Buses scrape mirrors or hit passing vehicles pulling out from stops.", "No. Buses scrape mirrors or hit passing vehicles pulling out from stops."]}, {"cat": "Crossings & Bridges", "q": "At a railroad crossing stop, listen and look:", "opts": ["Only toward the nearest signal light", "Only in the direction of traffic flow", "At the crossing gates for movement", "In both directions for approaching trains"], "ans": 3, "why": ["No. Listen and look in both directions for trains.", "No. Listen and look in both directions for trains.", "No. Listen and look in both directions for trains.", "Correct: Listen and look in both directions for trains."]}, {"cat": "Crossings & Bridges", "q": "At crossings marked exempt or abandoned, you should:", "opts": ["Stop and open the forward door", "Never cross with passengers aboard", "Slow down and carefully check for vehicles", "Cross only with a flagman present"], "ans": 2, "why": ["No. Exempt or abandoned crossings: slow down and carefully check.", "No. Exempt or abandoned crossings: slow down and carefully check.", "Correct: Exempt or abandoned crossings: slow down and carefully check.", "No. Exempt or abandoned crossings: slow down and carefully check."]}, {"cat": "Rules & After-Trip", "q": "Interstate carrier drivers must complete what for each bus driven?", "opts": ["A passenger count sheet each trip on a normal route", "A fuel log signed by dispatch", "A written inspection report for the bus", "A route timing card each day"], "ans": 2, "why": ["No. Interstate drivers complete a written inspection report for each bus driven.", "No. Interstate drivers complete a written inspection report for each bus driven.", "Correct: Interstate drivers complete a written inspection report for each bus driven.", "No. Interstate drivers complete a written inspection report for each bus driven."]}, {"cat": "Rules & After-Trip", "q": "While driving, do not talk with riders or engage in:", "opts": ["Any other distracting activity while driving", "Checking mirrors at intersections under normal conditions", "Scanning the interior for safety", "Announcing stops to the riders"], "ans": 0, "why": ["Correct: Do not talk with riders or do distracting activities while driving.", "No. Do not talk with riders or do distracting activities while driving.", "No. Do not talk with riders or do distracting activities while driving.", "No. Do not talk with riders or do distracting activities while driving."]}];
+const SAMPLE=true;
+const NEED={"Inspection":5,"Loading & Hazmat":5,"On the Road":4,"Crossings & Bridges":3,"Rules & After-Trip":3};
+const app=document.getElementById('app');
+let mode=null,queue=[],idx=0,answers=[],timer=null,secondsLeft=0,misses=[];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function home(){
+ clearInterval(timer);
+ let best=localStorage.getItem('passenger-best');
+ app.innerHTML=`<div class="card"><h1>Passenger (P) Endorsement Trainer</h1>
+ <p>Built to Section 4 (Transporting Passengers Safely) of the CDL manual and the federal topic list in 49 CFR 383.117 — inspection, loading and baggage, hazmat limits, railroad crossings, drawbridges, prohibited practices. Original practice questions, not real test questions. Straight talk: the P endorsement also needs a skills test in a passenger vehicle, and first-time applicants need ELDT passenger training from a registered provider. This trainer prepares you for the written test; it does not replace those steps.</p>
+ <p class="muted">Real test: 20 questions, 16 correct (80%) to pass. ${SAMPLE?'This free sample has 10 questions.':'This trainer has 100 questions.'} ${best?('Your best pre-test: '+esc(best)+'/20.'):''}</p>
+ ${SAMPLE?`<button class="btn" onclick="startSample()">Start the 10-question sample</button>`:
+ `<button class="btn" onclick="startPretest()">Timed pre-test — 20 questions, 20 minutes<span style="display:block;font-weight:400">Scored like the real test: 16 of 20 to pass</span></button>
+ <button class="btn btn-ghost" onclick="startPractice()">Practice all 100 questions</button>
+ ${Object.keys(NEED).map(c=>`<button class="btn btn-ghost" onclick="startCat('${c}')">${c} practice</button>`).join('')}`}
+ </div>`;
+}
+function startSample(){mode='sample';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startPractice(){mode='practice';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startCat(c){mode='practice';queue=shuffle(BANK.filter(b=>b.cat===c));idx=0;answers=[];showQ()}
+function startPretest(){
+ mode='pretest';queue=[];
+ for(const c in NEED){queue=queue.concat(shuffle(BANK.filter(b=>b.cat===c)).slice(0,NEED[c]))}
+ queue=shuffle(queue);idx=0;answers=[];secondsLeft=20*60;
+ clearInterval(timer);timer=setInterval(()=>{secondsLeft--;let t=document.getElementById('timer');if(t)t.textContent=fmt(secondsLeft);if(secondsLeft<=0){clearInterval(timer);finish()}},1000);
+ showQ();
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function showQ(){
+ if(idx>=queue.length)return finish();
+ const b=queue[idx];
+ app.innerHTML=`<div class="card"><div class="progress">${mode==='pretest'?'Pre-test':'Practice'} · Question ${idx+1} of ${queue.length} · ${esc(b.cat)} ${mode==='pretest'?'· <span class="timer" id="timer">'+fmt(secondsLeft)+'</span>':''}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,j)=>`<button class="opt" onclick="pick(${j})"><b>${'ABCD'[j]}.</b> ${esc(o)}</button>`).join('')}
+ </div>`;
+}
+function pick(j){
+ const b=queue[idx];answers.push({b,picked:j});
+ if(mode==='pretest'){idx++;showQ();return}
+ const right=j===b.ans;
+ app.innerHTML=`<div class="card"><div class="progress">Question ${idx+1} of ${queue.length} · ${esc(b.cat)}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,k)=>`<button class="opt ${k===b.ans?'correct':(k===j?'wrong':'')}" disabled><b>${'ABCD'[k]}.</b> ${esc(o)}</button>`).join('')}
+ <div class="feedback ${right?'good':'bad'}"><b>${right?'Correct.':'Not quite — correct answer is '+'ABCD'[b.ans]+'.'}</b>
+ ${b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>
+ <button class="btn" onclick="idx++;showQ()">${idx+1>=queue.length?'See results':'Next question'}</button></div>`;
+}
+function finish(){
+ clearInterval(timer);
+ const done=answers.length,score=answers.filter(a=>a.picked===a.b.ans).length;
+ misses=answers.filter(a=>a.picked!==a.b.ans);
+ if(mode==='pretest'){let best=+localStorage.getItem('passenger-best')||0;if(score>best)localStorage.setItem('passenger-best',score)}
+ let cats={};
+ answers.forEach(a=>{cats[a.b.cat]=cats[a.b.cat]||[0,0];cats[a.b.cat][1]++;if(a.picked===a.b.ans)cats[a.b.cat][0]++});
+ app.innerHTML=`<div class="card"><div class="score">${score} / ${done}</div>
+ <p style="text-align:center">${mode==='pretest'?(score>=16?'Passing score — 16 of 20 is the real pass line.':'Below the pass line — 16 of 20 needed. Review your misses below.'):'Practice complete.'}</p>
+ <table><tr><th>Category</th><th>Score</th></tr>
+ ${Object.keys(cats).map(c=>`<tr><td>${esc(c)}</td><td>${cats[c][0]} / ${cats[c][1]}</td></tr>`).join('')}</table>
+ ${misses.length?`<button class="btn" onclick="retryMisses()">Retry my ${misses.length} missed question${misses.length>1?'s':''}</button>`:''}
+ <button class="btn btn-ghost" onclick="home()">Back to start</button></div>
+ ${misses.map(a=>`<div class="card"><div class="progress">${esc(a.b.cat)}</div><div class="qtext">${esc(a.b.q)}</div>
+ <p>You picked <b>${'ABCD'[a.picked]}. ${esc(a.b.opts[a.picked])}</b><br>Correct: <b>${'ABCD'[a.b.ans]}. ${esc(a.b.opts[a.b.ans])}</b></p>
+ ${a.b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>`).join('')}`;
+}
+function retryMisses(){mode='practice';queue=shuffle(misses.map(a=>a.b));idx=0;answers=[];showQ()}
+home();
+</script></body></html>

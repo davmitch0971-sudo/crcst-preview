@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doubles/Triples (T) Endorsement — Free Sample</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#17202a;--muted:#586574;--line:#d5dde5;--bg:#f4f7fa;--card:#fff;--accent:#0b6e4f;--good:#16794b;--goodbg:#e9f8ef;--bad:#b42318;--badbg:#fff0ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:.4em 0}h2{margin:.5em 0}.muted{color:var(--muted)}
+.btn{display:block;width:100%;min-height:50px;margin:10px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-weight:750;cursor:pointer;font:inherit}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.opt{display:block;width:100%;min-height:50px;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.qtext{font-size:1.17rem;font-weight:650;margin:12px 0}.progress{color:var(--muted)}
+.feedback{padding:14px;border-radius:10px;margin:12px 0}.feedback.good{background:var(--goodbg);border:1px solid var(--good)}.feedback.bad{background:var(--badbg);border:1px solid var(--bad)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.score{font-size:1.6rem;font-weight:800;text-align:center}.timer{font-weight:800}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const BANK=[{"id": "DBL002", "cat": "Pulling & Stability", "q": "To prevent a trailer from rolling over, you must:", "opts": ["Steer quickly and hold your speed", "Steer gently and slow for curves", "Follow the posted speed exactly", "Brake hard in the middle of curves"], "ans": 1, "why": ["Quick steering is what whips the rear trailer over.", "Correct: steer gently and go slowly around corners, ramps, and curves.", "Posted speed may already be too fast for doubles.", "Hard braking mid-curve can break traction."]}, {"id": "DBL005", "cat": "Pulling & Stability", "q": "Which trailer is most likely to turn over in a quick lane change?", "opts": ["The trailer with the newest tires", "The last trailer in the rig", "The trailer carrying the lightest load only", "The first trailer behind the cab"], "ans": 1, "why": ["Tire age is not the deciding factor.", "Correct: the last trailer is most likely to turn over.", "Position matters most; the rear whips hardest.", "The front trailer moves least in a whip."]}, {"id": "DBL027", "cat": "Coupling & Uncoupling", "q": "A converter dolly lets a semitrailer be coupled:", "opts": ["Under the front trailer's frame", "Directly behind the tractor cab", "Side by side with another trailer in the yard", "To the rear of a tractor-trailer rig"], "ans": 3, "why": ["Nothing goes under the front frame.", "The tractor couples to the first trailer directly.", "Trailers couple in line, not side by side.", "Correct: it forms a double bottom rig behind the first trailer."]}, {"id": "DBL030", "cat": "Coupling & Uncoupling", "q": "Before coupling, secure the second trailer. If it has no spring brakes, you can:", "opts": ["Chock only one wheel loosely", "Charge its tank, then disconnect emergency line", "Leave it free to roll on level ground in the yard", "Hold it with the tractor's bumper"], "ans": 1, "why": ["Loose chocking is not securing.", "Correct: charging then disconnecting sets the emergency brakes.", "A free trailer can roll during coupling.", "Bumpers are not trailer brakes."]}, {"id": "DBL045", "cat": "Coupling & Uncoupling", "q": "After coupling the rear trailer, connect:", "opts": ["Safety chains, air hoses, and light cords", "Only the light cord for moving around the yard", "Chains only if the load is heavy", "Air hoses after the first mile"], "ans": 0, "why": ["Correct: all three connect before moving.", "Yard moves still need full connection.", "Chains are always required.", "Hoses connect before moving."]}, {"id": "DBL058", "cat": "Inspecting", "q": "Many doubles inspection items are simply:", "opts": ["More of what a single vehicle has", "Optional when the load is light", "Unique to triples only in most states", "Checked only by the shop crew"], "ans": 0, "why": ["Correct: tires, wheels, lights, reflectors \u2014 just more of them.", "Load weight never cancels inspection.", "Doubles share the same checks.", "Drivers inspect their own rigs."]}, {"id": "DBL070", "cat": "Inspecting", "q": "Shut-off valves at the rear of front trailers must be:", "opts": ["Closed", "Removed", "Half open", "Open"], "ans": 3, "why": ["Closed valves starve rear brakes.", "Valves are required equipment.", "Half open restricts flow.", "Correct: rear of front trailers OPEN so air flows back."]}, {"id": "DBL075", "cat": "Inspecting", "q": "The dolly's pintle-eye must be:", "opts": ["Chained securely to the trailer frame instead", "Removed when pulling triples", "In place in the trailer's pintle hook", "Resting on top of the hook"], "ans": 2, "why": ["Chains supplement, never replace, the hook.", "Triples use the same coupling.", "Correct: pintle-eye in place in the pintle hook, hook latched.", "On top is not coupled."]}, {"id": "DBL083", "cat": "Air Brake Check", "q": "Before the air-flow check, wait for air pressure to:", "opts": ["Drop below the warning level", "Reach normal, then push in the red knob", "Build to maximum governor cut-out twice", "Equalize with the engine shut off"], "ans": 1, "why": ["Low pressure proves nothing.", "Correct: normal pressure, then push in the red trailer air supply knob.", "One normal build is enough.", "Engine state is not the trigger."]}, {"id": "DBL093", "cat": "Air Brake Check", "q": "The trailer air supply control should pop out when pressure falls to:", "opts": ["Exactly 100 psi every single time", "The low-air warning point of about 55 psi", "The maker's range, usually 20 to 45 psi", "Below 10 psi on every vehicle"], "ans": 2, "why": ["100 psi is governor cut-in territory.", "55 psi is the warning, not pop-out.", "Correct: manufacturer range, usually 20 to 45 psi.", "10 psi is far too low."]}];
+const SAMPLE=true;
+const NEED={"Pulling & Stability":5,"Coupling & Uncoupling":6,"Inspecting":5,"Air Brake Check":4};
+const app=document.getElementById('app');
+let mode=null,queue=[],idx=0,answers=[],timer=null,secondsLeft=0,misses=[];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function home(){
+ clearInterval(timer);
+ let best=localStorage.getItem('doubles-best');
+ app.innerHTML=`<div class="card"><h1>Doubles/Triples (T) Endorsement Trainer</h1>
+ <p>Built to Section 7 (Doubles and Triples) of the CDL manual — stability and crack-the-whip, coupling and uncoupling, inspecting, and the air brake check. Original practice questions, not real test questions.</p>
+ <p class="muted">Real test: 20 questions, 16 correct (80%) to pass. ${SAMPLE?'This free sample has 10 questions.':'This trainer has 100 questions.'} ${best?('Your best pre-test: '+esc(best)+'/20.'):''}</p>
+ ${SAMPLE?`<button class="btn" onclick="startSample()">Start the 10-question sample</button>`:
+ `<button class="btn" onclick="startPretest()">Timed pre-test — 20 questions, 20 minutes<span style="display:block;font-weight:400">Scored like the real test: 16 of 20 to pass</span></button>
+ <button class="btn btn-ghost" onclick="startPractice()">Practice all 100 questions</button>
+ ${Object.keys(NEED).map(c=>`<button class="btn btn-ghost" onclick="startCat('${c}')">${c} practice</button>`).join('')}`}
+ </div>`;
+}
+function startSample(){mode='sample';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startPractice(){mode='practice';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startCat(c){mode='practice';queue=shuffle(BANK.filter(b=>b.cat===c));idx=0;answers=[];showQ()}
+function startPretest(){
+ mode='pretest';queue=[];
+ for(const c in NEED){queue=queue.concat(shuffle(BANK.filter(b=>b.cat===c)).slice(0,NEED[c]))}
+ queue=shuffle(queue);idx=0;answers=[];secondsLeft=20*60;
+ clearInterval(timer);timer=setInterval(()=>{secondsLeft--;let t=document.getElementById('timer');if(t)t.textContent=fmt(secondsLeft);if(secondsLeft<=0){clearInterval(timer);finish()}},1000);
+ showQ();
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function showQ(){
+ if(idx>=queue.length)return finish();
+ const b=queue[idx];
+ app.innerHTML=`<div class="card"><div class="progress">${mode==='pretest'?'Pre-test':'Practice'} · Question ${idx+1} of ${queue.length} · ${esc(b.cat)} ${mode==='pretest'?'· <span class="timer" id="timer">'+fmt(secondsLeft)+'</span>':''}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,j)=>`<button class="opt" onclick="pick(${j})"><b>${'ABCD'[j]}.</b> ${esc(o)}</button>`).join('')}
+ </div>`;
+}
+function pick(j){
+ const b=queue[idx];answers.push({b,picked:j});
+ if(mode==='pretest'){idx++;showQ();return}
+ const right=j===b.ans;
+ app.innerHTML=`<div class="card"><div class="progress">Question ${idx+1} of ${queue.length} · ${esc(b.cat)}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,k)=>`<button class="opt ${k===b.ans?'correct':(k===j?'wrong':'')}" disabled><b>${'ABCD'[k]}.</b> ${esc(o)}</button>`).join('')}
+ <div class="feedback ${right?'good':'bad'}"><b>${right?'Correct.':'Not quite — correct answer is '+'ABCD'[b.ans]+'.'}</b>
+ ${b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>
+ <button class="btn" onclick="idx++;showQ()">${idx+1>=queue.length?'See results':'Next question'}</button></div>`;
+}
+function finish(){
+ clearInterval(timer);
+ const done=answers.length,score=answers.filter(a=>a.picked===a.b.ans).length;
+ misses=answers.filter(a=>a.picked!==a.b.ans);
+ if(mode==='pretest'){let best=+localStorage.getItem('doubles-best')||0;if(score>best)localStorage.setItem('doubles-best',score)}
+ let cats={};
+ answers.forEach(a=>{cats[a.b.cat]=cats[a.b.cat]||[0,0];cats[a.b.cat][1]++;if(a.picked===a.b.ans)cats[a.b.cat][0]++});
+ app.innerHTML=`<div class="card"><div class="score">${score} / ${done}</div>
+ <p style="text-align:center">${mode==='pretest'?(score>=16?'Passing score — 16 of 20 is the real pass line.':'Below the pass line — 16 of 20 needed. Review your misses below.'):'Practice complete.'}</p>
+ <table><tr><th>Category</th><th>Score</th></tr>
+ ${Object.keys(cats).map(c=>`<tr><td>${esc(c)}</td><td>${cats[c][0]} / ${cats[c][1]}</td></tr>`).join('')}</table>
+ ${misses.length?`<button class="btn" onclick="retryMisses()">Retry my ${misses.length} missed question${misses.length>1?'s':''}</button>`:''}
+ <button class="btn btn-ghost" onclick="home()">Back to start</button></div>
+ ${misses.map(a=>`<div class="card"><div class="progress">${esc(a.b.cat)}</div><div class="qtext">${esc(a.b.q)}</div>
+ <p>You picked <b>${'ABCD'[a.picked]}. ${esc(a.b.opts[a.picked])}</b><br>Correct: <b>${'ABCD'[a.b.ans]}. ${esc(a.b.opts[a.b.ans])}</b></p>
+ ${a.b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>`).join('')}`;
+}
+function retryMisses(){mode='practice';queue=shuffle(misses.map(a=>a.b));idx=0;answers=[];showQ()}
+home();
+</script></body></html>
