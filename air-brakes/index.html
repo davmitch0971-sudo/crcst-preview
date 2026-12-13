@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDL Air Brakes — Free Sample</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#17202a;--muted:#586574;--line:#d5dde5;--bg:#f4f7fa;--card:#fff;--accent:#0b6e4f;--good:#16794b;--goodbg:#e9f8ef;--bad:#b42318;--badbg:#fff0ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:.4em 0}h2{margin:.5em 0}.muted{color:var(--muted)}
+.btn{display:block;width:100%;min-height:50px;margin:10px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-weight:750;cursor:pointer;font:inherit}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.opt{display:block;width:100%;min-height:50px;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.qtext{font-size:1.17rem;font-weight:650;margin:12px 0}.progress{color:var(--muted)}
+.feedback{padding:14px;border-radius:10px;margin:12px 0}.feedback.good{background:var(--goodbg);border:1px solid var(--good)}.feedback.bad{background:var(--badbg);border:1px solid var(--bad)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.score{font-size:1.6rem;font-weight:800;text-align:center}.timer{font-weight:800}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const BANK=[{"id": "ABK003", "cat": "System Parts", "q": "The governor stops the compressor pumping at about what pressure?", "opts": ["About 85 psi in the tanks", "About 150 psi safety relief valve pressure", "About 55 psi in the tanks", "About 125 psi cut-out pressure"], "ans": 3, "why": ["85 psi is used in the build-up test.", "150 psi is where the safety valve opens.", "55 psi is the low-air warning area, not cut-out.", "Correct: governor cut-out is about 125 psi."]}, {"id": "ABK011", "cat": "System Parts", "q": "If the safety valve releases air, what does that tell you?", "opts": ["Something is wrong; get it fixed", "The system is working perfectly", "The governor cut-in is too low", "The tanks need draining right away"], "ans": 0, "why": ["Correct: a releasing safety valve means a fault to fix.", "It is a warning sign, not normal operation.", "Cut-in being low would not over-pressurize tanks.", "Draining does not fix a pressure fault."]}, {"id": "ABK028", "cat": "Dual & Warnings", "q": "The primary system in a typical dual setup usually operates:", "opts": ["The front axle service brakes", "Only the trailer service brakes", "Only the parking spring brakes", "The rear axle service brakes"], "ans": 3, "why": ["Front brakes are usually the secondary system.", "Trailer brakes are supplied through controls.", "Spring brakes are parking/emergency, not primary.", "Correct: primary usually operates the rear brakes."]}, {"id": "ABK036", "cat": "Dual & Warnings", "q": "If the low-air warning comes on while driving, you should:", "opts": ["Keep driving to the next town", "Pull the parking brake at speed", "Stop safely and fix the problem", "Fan the pedal to build pressure"], "ans": 2, "why": ["Driving on risks total brake loss.", "Parking brake at speed can cause a skid.", "Correct: stop in a safe place and fix it.", "Fanning uses air, it does not build it."]}, {"id": "ABK053", "cat": "Inspecting & Numbers", "q": "With engine off and brakes released, a single vehicle should lose less than:", "opts": ["10 psi in one minute of time", "3 psi in one minute of time", "2 psi in one minute of time", "4 psi in one minute of time"], "ans": 2, "why": ["10 psi in a minute is a serious leak.", "3 psi is the applied limit for single vehicles.", "Correct: single vehicle static limit is under 2 psi.", "4 psi is the applied limit for combinations."]}, {"id": "ABK057", "cat": "Inspecting & Numbers", "q": "Holding the pedal down, a combination vehicle should lose less than:", "opts": ["10 psi in one minute of time", "3 psi in one minute of time", "4 psi in one minute of time", "2 psi in one minute of time"], "ans": 2, "why": ["10 psi in a minute is a serious leak.", "3 psi is single applied and combination static.", "Correct: Tennessee applied limit, combination, under 4 psi.", "2 psi is the single static limit."]}, {"id": "ABK063", "cat": "Inspecting & Numbers", "q": "The air build-up test on a dual system measures pressure rising from:", "opts": ["85 to 100 psi within 45 seconds", "100 to 125 psi within 45 seconds", "55 to 100 psi within 45 seconds", "45 to 85 psi within 45 seconds"], "ans": 0, "why": ["Correct: Tennessee test, 85 to 100 psi in 45 seconds.", "100 to 125 is governor cut-in to cut-out.", "55 is warning level, not the test start.", "45 is pop-out range, not the test start."]}, {"id": "ABK080", "cat": "Using Brakes", "q": "On wet roads, stopping distance with air brakes can be:", "opts": ["Shorter because drums stay cool", "About double the dry road distance", "About half the dry road distance", "Exactly the same distance as on dry roads"], "ans": 1, "why": ["Cool drums do not overcome lost grip.", "Correct: wet roads can double stopping distance.", "Wet roads never halve stopping distance.", "Wet pavement reduces tire grip."]}, {"id": "ABK087", "cat": "Using Brakes", "q": "Controlled braking in an emergency means braking hard while:", "opts": ["Locking all the wheels and sliding to a stop", "Turning sharply while braking hard", "Keeping wheels rolling, steering straight", "Pulling the parking brake control"], "ans": 2, "why": ["Locked wheels cannot steer and skid.", "Sharp turns while braking cause rollovers.", "Correct: maximum braking without locking wheels.", "Parking brake can lock rear wheels."]}, {"id": "ABK098", "cat": "Using Brakes", "q": "Contaminated air with dirt, moisture, and oil can cause:", "opts": ["Valves to stick and brakes to fail", "Longer brake lining life overall", "Brakes to apply more smoothly", "Governor cut-out to rise higher"], "ans": 0, "why": ["Correct: contamination sticks valves and causes failure.", "Contamination shortens component life.", "Dirty air never improves braking.", "Governor setting is not raised by dirt."]}];
+const SAMPLE=true;
+const NEED={"System Parts":6,"Dual & Warnings":5,"Inspecting & Numbers":8,"Using Brakes":6};
+const app=document.getElementById('app');
+let mode=null,queue=[],idx=0,answers=[],timer=null,secondsLeft=0,misses=[];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function home(){
+ clearInterval(timer);
+ let best=localStorage.getItem('airbrakes-best');
+ app.innerHTML=`<div class="card"><h1>CDL Air Brakes Trainer</h1>
+ <p>Built to Section 5 (Air Brakes) of the CDL manual — system parts, dual systems and warnings, inspecting and the numbers, using your brakes. Original practice questions, not real test questions. Numbers shown are Tennessee manual numbers; a few states grade different, so check your state manual.</p>
+ <p class="muted">Real test in most states: 25 questions, 20 correct (80%) to pass. ${SAMPLE?'This free sample has 10 questions.':'This trainer has 100 questions.'} ${best?('Your best pre-test: '+esc(best)+'/20.'):''}</p>
+ ${SAMPLE?`<button class="btn" onclick="startSample()">Start the 10-question sample</button>`:
+ `<button class="btn" onclick="startPretest()">Timed pre-test — 25 questions, 25 minutes<span style="display:block;font-weight:400">Scored like the real test: 20 of 25 to pass</span></button>
+ <button class="btn btn-ghost" onclick="startPractice()">Practice all 100 questions</button>
+ ${Object.keys(NEED).map(c=>`<button class="btn btn-ghost" onclick="startCat('${c}')">${c} practice</button>`).join('')}`}
+ </div>`;
+}
+function startSample(){mode='sample';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startPractice(){mode='practice';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startCat(c){mode='practice';queue=shuffle(BANK.filter(b=>b.cat===c));idx=0;answers=[];showQ()}
+function startPretest(){
+ mode='pretest';queue=[];
+ for(const c in NEED){queue=queue.concat(shuffle(BANK.filter(b=>b.cat===c)).slice(0,NEED[c]))}
+ queue=shuffle(queue);idx=0;answers=[];secondsLeft=25*60;
+ clearInterval(timer);timer=setInterval(()=>{secondsLeft--;let t=document.getElementById('timer');if(t)t.textContent=fmt(secondsLeft);if(secondsLeft<=0){clearInterval(timer);finish()}},1000);
+ showQ();
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function showQ(){
+ if(idx>=queue.length)return finish();
+ const b=queue[idx];
+ app.innerHTML=`<div class="card"><div class="progress">${mode==='pretest'?'Pre-test':'Practice'} · Question ${idx+1} of ${queue.length} · ${esc(b.cat)} ${mode==='pretest'?'· <span class="timer" id="timer">'+fmt(secondsLeft)+'</span>':''}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,j)=>`<button class="opt" onclick="pick(${j})"><b>${'ABCD'[j]}.</b> ${esc(o)}</button>`).join('')}
+ </div>`;
+}
+function pick(j){
+ const b=queue[idx];answers.push({b,picked:j});
+ if(mode==='pretest'){idx++;showQ();return}
+ const right=j===b.ans;
+ app.innerHTML=`<div class="card"><div class="progress">Question ${idx+1} of ${queue.length} · ${esc(b.cat)}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,k)=>`<button class="opt ${k===b.ans?'correct':(k===j?'wrong':'')}" disabled><b>${'ABCD'[k]}.</b> ${esc(o)}</button>`).join('')}
+ <div class="feedback ${right?'good':'bad'}"><b>${right?'Correct.':'Not quite — correct answer is '+'ABCD'[b.ans]+'.'}</b>
+ ${b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>
+ <button class="btn" onclick="idx++;showQ()">${idx+1>=queue.length?'See results':'Next question'}</button></div>`;
+}
+function finish(){
+ clearInterval(timer);
+ const done=answers.length,score=answers.filter(a=>a.picked===a.b.ans).length;
+ misses=answers.filter(a=>a.picked!==a.b.ans);
+ if(mode==='pretest'){let best=+localStorage.getItem('airbrakes-best')||0;if(score>best)localStorage.setItem('airbrakes-best',score)}
+ let cats={};
+ answers.forEach(a=>{cats[a.b.cat]=cats[a.b.cat]||[0,0];cats[a.b.cat][1]++;if(a.picked===a.b.ans)cats[a.b.cat][0]++});
+ app.innerHTML=`<div class="card"><div class="score">${score} / ${done}</div>
+ <p style="text-align:center">${mode==='pretest'?(score>=20?'Passing score — 20 of 25 is the real pass line.':'Below the pass line — 20 of 25 needed. Review your misses below.'):'Practice complete.'}</p>
+ <table><tr><th>Category</th><th>Score</th></tr>
+ ${Object.keys(cats).map(c=>`<tr><td>${esc(c)}</td><td>${cats[c][0]} / ${cats[c][1]}</td></tr>`).join('')}</table>
+ ${misses.length?`<button class="btn" onclick="retryMisses()">Retry my ${misses.length} missed question${misses.length>1?'s':''}</button>`:''}
+ <button class="btn btn-ghost" onclick="home()">Back to start</button></div>
+ ${misses.map(a=>`<div class="card"><div class="progress">${esc(a.b.cat)}</div><div class="qtext">${esc(a.b.q)}</div>
+ <p>You picked <b>${'ABCD'[a.picked]}. ${esc(a.b.opts[a.picked])}</b><br>Correct: <b>${'ABCD'[a.b.ans]}. ${esc(a.b.opts[a.b.ans])}</b></p>
+ ${a.b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>`).join('')}`;
+}
+function retryMisses(){mode='practice';queue=shuffle(misses.map(a=>a.b));idx=0;answers=[];showQ()}
+home();
+</script></body></html>
