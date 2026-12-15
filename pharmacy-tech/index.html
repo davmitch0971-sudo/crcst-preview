@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacy Technician (PTCE) — Free Sample</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#17202a;--muted:#586574;--line:#d5dde5;--bg:#f4f7fa;--card:#fff;--accent:#0b6e4f;--good:#16794b;--goodbg:#e9f8ef;--bad:#b42318;--badbg:#fff0ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:.4em 0}h2{margin:.5em 0}.muted{color:var(--muted)}
+.btn{display:block;width:100%;min-height:50px;margin:10px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-weight:750;cursor:pointer;font:inherit}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.opt{display:block;width:100%;min-height:50px;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.qtext{font-size:1.17rem;font-weight:650;margin:12px 0}.progress{color:var(--muted)}
+.feedback{padding:14px;border-radius:10px;margin:12px 0}.feedback.good{background:var(--goodbg);border:1px solid var(--good)}.feedback.bad{background:var(--badbg);border:1px solid var(--bad)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.score{font-size:1.6rem;font-weight:800;text-align:center}.timer{font-weight:800}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const BANK=[{"cat": "Medications", "q": "A prescription is written for Lipitor. Which generic should be dispensed?", "opts": ["Atorvastatin tablets", "Rosuvastatin tablets", "Simvastatin tablets", "Pravastatin tablets"], "ans": 0, "why": ["Correct. Lipitor is the brand name for atorvastatin, an HMG-CoA reductase inhibitor (statin).", "Incorrect. Rosuvastatin is the generic for Crestor, a different statin.", "Incorrect. Simvastatin is the generic for Zocor, a different statin.", "Incorrect. Pravastatin is the generic for Pravachol, a different statin."]}, {"cat": "Medications", "q": "Which pair correctly matches a brand name with its generic name?", "opts": ["Norvasc and lisinopril", "Norvasc and amlodipine", "Norvasc and metoprolol", "Norvasc and losartan"], "ans": 1, "why": ["Incorrect. Lisinopril is the generic for Prinivil and Zestril, an ACE inhibitor.", "Correct. Norvasc is amlodipine, a dihydropyridine calcium channel blocker.", "Incorrect. Metoprolol is the generic for Lopressor and Toprol-XL, a beta blocker.", "Incorrect. Losartan is the generic for Cozaar, an angiotensin receptor blocker."]}, {"cat": "Medications", "q": "Synthroid is the brand name for which generic drug?", "opts": ["Liothyronine sodium", "Propylthiouracil tabs", "Levothyroxine sodium", "Methimazole tablets"], "ans": 2, "why": ["Incorrect. Liothyronine is Cytomel, synthetic T3, not Synthroid.", "Incorrect. Propylthiouracil is an antithyroid drug, not Synthroid.", "Correct. Synthroid is levothyroxine, synthetic T4 for hypothyroidism.", "Incorrect. Methimazole is Tapazole, used for hyperthyroidism."]}, {"cat": "Medications", "q": "Which drug belongs to the proton pump inhibitor class?", "opts": ["Metoclopramide tabs", "Sucralfate tablets", "Famotidine tablets", "Omeprazole capsules"], "ans": 3, "why": ["Incorrect. Metoclopramide (Reglan) is a prokinetic antiemetic, not a PPI.", "Incorrect. Sucralfate (Carafate) is a mucosal protectant, not a PPI.", "Incorrect. Famotidine (Pepcid) is an H2-receptor blocker, not a PPI.", "Correct. Omeprazole (Prilosec) irreversibly blocks the gastric proton pump."]}, {"cat": "Federal Requirements", "q": "A technician is counting methotrexate tablets for a prescription. Which handling practice best follows federal hazardous-drug safety standards (USP <800> / NIOSH)?", "opts": ["Wear a surgical mask only, since tablets cannot expose the person counting them", "Count them in the drive-through area so dust does not settle near other stock", "Wear chemo-rated gloves and use dedicated, labeled equipment", "Count them on the regular tray and wipe it with a dry paper towel afterward"], "ans": 2, "why": ["Tablets can chip and create residue; a mask alone does not protect skin or prevent surface contamination.", "Moving the task to a busier area increases exposure and does not replace PPE or containment.", "Correct. Hazardous drugs require appropriate PPE such as chemo-rated gloves and dedicated equipment to limit worker exposure.", "Dry wiping spreads residue and a shared tray can cross-contaminate other drugs."]}, {"cat": "Federal Requirements", "q": "A hazardous antineoplastic drug is spilled on the pharmacy floor. What should the technician do first?", "opts": ["Mop it up quickly with the regular mop so patients do not slip on it", "Vacuum up any powder, then spray the area with a household cleaner", "Cover it with paper towels and continue filling prescriptions around it", "Restrict access, get the spill kit, and call trained help"], "ans": 3, "why": ["A regular mop spreads hazardous residue and exposes the person cleaning without proper PPE.", "Vacuuming aerosolizes hazardous powder and household cleaner is not the decontamination procedure.", "Covering and working around a hazardous spill leaves exposure and contamination uncontrolled.", "Correct. Contain the area, keep people away, and use the spill kit with proper PPE and trained personnel."]}, {"cat": "Patient Safety & Quality Assurance", "q": "What makes a medication 'high-alert' in pharmacy practice?", "opts": ["An error with it is likely to cause serious patient harm", "It requires refrigeration and a short expiration date", "It is expensive and kept in a locked cabinet area", "It is ordered often and stocked in large quantities"], "ans": 0, "why": ["Correct. High-alert drugs carry a heightened risk of serious harm if used in error, so they get extra safeguards.", "Storage requirements alone do not define high-alert status.", "Cost and locked storage do not define high-alert status.", "High volume alone does not make a drug high-alert."]}, {"cat": "Patient Safety & Quality Assurance", "q": "A prescription reads 'insulin glargine 20 U at bedtime.' Why must the technician flag this for the pharmacist instead of entering it as written?", "opts": ["Twenty units is always an overdose for every adult patient in practice", "The abbreviation 'U' can be misread as a zero or the number 4", "Insulin glargine is never dosed at bedtime in any patient", "Bedtime dosing must be written with a 24-hour clock time"], "ans": 1, "why": ["Twenty units is a routine adult dose for many patients; dose judgment is the pharmacist's, but the abbreviation is the flag.", "Correct. 'U' for units is an error-prone abbreviation; misreading it has caused 10-fold insulin overdoses. Write 'units.'", "Glargine is commonly given once daily, often at bedtime.", "Clock format is not the safety issue here."]}, {"cat": "Order Entry & Processing", "q": "A prescription is for 60 tablets, take 1 tablet by mouth twice daily. What is the days supply?", "opts": ["60 days", "120 days", "15 days", "30 days"], "ans": 3, "why": ["60 days ignores the twice-daily direction and counts 1 per day.", "120 days multiplies 60 x 2 instead of dividing by the daily use.", "15 days would require 4 tablets a day, not 2.", "Correct. 1 tablet x 2 times a day = 2 per day; 60 / 2 = 30 days."]}, {"cat": "Order Entry & Processing", "q": "An order reads: take 2 tablets by mouth three times daily for 14 days. How many tablets should be dispensed?", "opts": ["84 tablets", "56 tablets", "168 tablets", "42 tablets"], "ans": 0, "why": ["Correct. 2 tablets x 3 doses a day x 14 days = 84 tablets.", "56 is 2 x 2 x 14; it uses twice daily instead of three times daily.", "168 doubles the correct quantity, as if each dose were 4 tablets.", "42 is 3 x 14; it forgets that each dose is 2 tablets."]}];
+const SAMPLE=true;
+const NEED={"Medications":32,"Federal Requirements":17,"Patient Safety & Quality Assurance":21,"Order Entry & Processing":20};
+const app=document.getElementById('app');
+let mode=null,queue=[],idx=0,answers=[],timer=null,secondsLeft=0,misses=[];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function home(){
+ clearInterval(timer);
+ let best=localStorage.getItem('ptce-best');
+ app.innerHTML=`<div class="card"><h1>Pharmacy Technician (PTCE) Trainer</h1>
+ <p>Built to the official PTCB content outline effective January 6, 2026 — Medications 35%, Patient Safety & Quality Assurance 23.75%, Order Entry & Processing 22.5%, Federal Requirements 18.75%. Original practice questions, not real test questions.</p>
+ <p class="muted">Real PTCE: 90 questions (80 scored, 10 unscored), 1 hour 50 minutes, pass at scaled score 1,400 (range 1,000-1,600). ${SAMPLE?'This free sample has 10 questions.':'This trainer has 200 questions.'} ${best?('Your best pre-test: '+esc(best)+'/90.'):''}</p>
+ ${SAMPLE?`<button class="btn" onclick="startSample()">Start the 10-question sample</button>`:
+ `<button class="btn" onclick="startPretest()">Timed pre-test — 90 questions, 110 minutes<span style="display:block;font-weight:400">Same length and blueprint mix as the real test</span></button>
+ <button class="btn btn-ghost" onclick="startPractice()">Practice all 200 questions</button>
+ ${Object.keys(NEED).map(c=>`<button class="btn btn-ghost" onclick="startCat('${c}')">${c} practice</button>`).join('')}`}
+ </div>`;
+}
+function startSample(){mode='sample';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startPractice(){mode='practice';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startCat(c){mode='practice';queue=shuffle(BANK.filter(b=>b.cat===c));idx=0;answers=[];showQ()}
+function startPretest(){
+ mode='pretest';queue=[];
+ for(const c in NEED){queue=queue.concat(shuffle(BANK.filter(b=>b.cat===c)).slice(0,NEED[c]))}
+ queue=shuffle(queue);idx=0;answers=[];secondsLeft=110*60;
+ clearInterval(timer);timer=setInterval(()=>{secondsLeft--;let t=document.getElementById('timer');if(t)t.textContent=fmt(secondsLeft);if(secondsLeft<=0){clearInterval(timer);finish()}},1000);
+ showQ();
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function showQ(){
+ if(idx>=queue.length)return finish();
+ const b=queue[idx];
+ app.innerHTML=`<div class="card"><div class="progress">${mode==='pretest'?'Pre-test':'Practice'} · Question ${idx+1} of ${queue.length} · ${esc(b.cat)} ${mode==='pretest'?'· <span class="timer" id="timer">'+fmt(secondsLeft)+'</span>':''}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,j)=>`<button class="opt" onclick="pick(${j})"><b>${'ABCD'[j]}.</b> ${esc(o)}</button>`).join('')}
+ </div>`;
+}
+function pick(j){
+ const b=queue[idx];answers.push({b,picked:j});
+ if(mode==='pretest'){idx++;showQ();return}
+ const right=j===b.ans;
+ app.innerHTML=`<div class="card"><div class="progress">Question ${idx+1} of ${queue.length} · ${esc(b.cat)}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,k)=>`<button class="opt ${k===b.ans?'correct':(k===j?'wrong':'')}" disabled><b>${'ABCD'[k]}.</b> ${esc(o)}</button>`).join('')}
+ <div class="feedback ${right?'good':'bad'}"><b>${right?'Correct.':'Not quite — correct answer is '+'ABCD'[b.ans]+'.'}</b>
+ ${b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>
+ <button class="btn" onclick="idx++;showQ()">${idx+1>=queue.length?'See results':'Next question'}</button></div>`;
+}
+function finish(){
+ clearInterval(timer);
+ const done=answers.length,score=answers.filter(a=>a.picked===a.b.ans).length;
+ misses=answers.filter(a=>a.picked!==a.b.ans);
+ if(mode==='pretest'){let best=+localStorage.getItem('ptce-best')||0;if(score>best)localStorage.setItem('ptce-best',score)}
+ let cats={};
+ answers.forEach(a=>{cats[a.b.cat]=cats[a.b.cat]||[0,0];cats[a.b.cat][1]++;if(a.picked===a.b.ans)cats[a.b.cat][0]++});
+ app.innerHTML=`<div class="card"><div class="score">${score} / ${done}</div>
+ <p style="text-align:center">${mode==='pretest'?(score>=63?'At or above the trainer benchmark (70%). The real PTCE passes at scaled 1,400 — this percent is a practice benchmark, not a scaled score.':'Below the trainer benchmark (70%). The real PTCE passes at scaled 1,400 — review your misses below.'):'Practice complete.'}</p>
+ <table><tr><th>Category</th><th>Score</th></tr>
+ ${Object.keys(cats).map(c=>`<tr><td>${esc(c)}</td><td>${cats[c][0]} / ${cats[c][1]}</td></tr>`).join('')}</table>
+ ${misses.length?`<button class="btn" onclick="retryMisses()">Retry my ${misses.length} missed question${misses.length>1?'s':''}</button>`:''}
+ <button class="btn btn-ghost" onclick="home()">Back to start</button></div>
+ ${misses.map(a=>`<div class="card"><div class="progress">${esc(a.b.cat)}</div><div class="qtext">${esc(a.b.q)}</div>
+ <p>You picked <b>${'ABCD'[a.picked]}. ${esc(a.b.opts[a.picked])}</b><br>Correct: <b>${'ABCD'[a.b.ans]}. ${esc(a.b.opts[a.b.ans])}</b></p>
+ ${a.b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>`).join('')}`;
+}
+function retryMisses(){mode='practice';queue=shuffle(misses.map(a=>a.b));idx=0;answers=[];showQ()}
+home();
+</script></body></html>

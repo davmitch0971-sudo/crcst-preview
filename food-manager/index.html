@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Food Protection Manager Exam Practice — Free Sample</title><link rel="icon" href="data:,">
+<style>
+:root{--ink:#17202a;--muted:#586574;--line:#d5dde5;--bg:#f4f7fa;--card:#fff;--accent:#0b6e4f;--good:#16794b;--goodbg:#e9f8ef;--bad:#b42318;--badbg:#fff0ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:760px;margin:auto;padding:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.15;margin:.4em 0}h2{margin:.5em 0}.muted{color:var(--muted)}
+.btn{display:block;width:100%;min-height:50px;margin:10px 0;padding:12px 16px;border:1px solid var(--accent);border-radius:10px;background:var(--accent);color:#fff;font-weight:750;cursor:pointer;font:inherit}
+.btn-ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.opt{display:block;width:100%;min-height:50px;padding:12px 14px;margin:8px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.opt.correct{border-color:var(--good);background:var(--goodbg)}.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.qtext{font-size:1.17rem;font-weight:650;margin:12px 0}.progress{color:var(--muted)}
+.feedback{padding:14px;border-radius:10px;margin:12px 0}.feedback.good{background:var(--goodbg);border:1px solid var(--good)}.feedback.bad{background:var(--badbg);border:1px solid var(--bad)}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.score{font-size:1.6rem;font-weight:800;text-align:center}.timer{font-weight:800}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const BANK=[{"cat": "Management of Food Safety", "q": "When must a Person in Charge (PIC) be present in a food establishment?", "opts": ["During all hours the operation is open", "Only when an inspector is expected", "Only when the owner is away from site", "Only during the opening shift each day"], "ans": 0, "why": ["Correct: a designated PIC must be present during all hours of operation to oversee compliance.", "Wrong: the PIC requirement applies every operating hour, not just when an inspection is anticipated.", "Wrong: a PIC is required whether or not the owner is on site; the owner may serve as PIC if present.", "Wrong: coverage limited to opening leaves later shifts without anyone responsible for food safety decisions."], "id": "FPM001"}, {"cat": "Hygiene and Health", "q": "An employee has diarrhea. When may the employee return to work?", "opts": ["After 24 hours with no symptoms", "After taking medicine that stops it", "At the start of the very next shift", "As soon as a manager gives approval"], "ans": 0, "why": ["Correct: vomiting or diarrhea requires exclusion until at least 24 hours after symptoms end without medication.", "Wrong: the 24 hours must be symptom-free without the use of medication that masks symptoms.", "Wrong: the next shift may be only hours later, which does not meet the 24-hour symptom-free requirement.", "Wrong: manager approval alone cannot override the Food Code return-to-work criteria for diarrhea."], "id": "FPM021"}, {"cat": "Receiving and Storage", "q": "A new supplier offers fresh fish at half the usual price but cannot show any inspection records or license. What should the manager do?", "opts": ["Buy a small amount and inspect it closely on arrival", "Buy it only if it will be cooked to a high temperature", "Refuse it, because only approved sources are allowed", "Accept it if the delivery vehicle looks clean and cold"], "ans": 2, "why": ["Close inspection cannot replace an approved, inspected source.", "Cooking does not make an unapproved source acceptable or remove every hazard.", "Correct. Food must be obtained from sources that comply with food laws and are subject to inspection.", "A clean vehicle does not prove the food came from an approved source."], "id": "FPM051"}, {"cat": "Service and Display", "q": "Tongs are stored in a pan of hot food on the serving line between uses. How must they be positioned?", "opts": ["Fully submerged in the food so they stay hot", "Resting on the counter beside the pan, handle down", "Keep the handle above the pan rim, out of the food", "Hanging from the sneeze guard above the food pan"], "ans": 2, "why": ["A submerged handle contaminates food when the next employee grabs it.", "Counters can contaminate utensils; they belong in the food handle-up, on a clean surface, or in hot water at 135\u00b0F or above.", "Correct. Utensil handles must stay above the food and the rim so hands do not contaminate food.", "Hanging utensils over food risks drips and contamination."], "id": "FPM083"}, {"cat": "Service and Display", "q": "A server must plate ready-to-eat sandwiches for display. What is the correct way to handle them?", "opts": ["With single-use gloves, tongs, or deli tissue", "With bare hands if the sandwiches will be toasted", "With bare hands that were just washed and sanitized", "With a clean cloth towel held in one hand"], "ans": 0, "why": ["Correct. Ready-to-eat food must be handled with gloves, tongs, deli tissue, or other utensils.", "Later toasting does not permit bare-hand contact with ready-to-eat food.", "Bare-hand contact with ready-to-eat food is prohibited even after handwashing.", "A cloth towel is not a food-contact barrier and can contaminate food."], "id": "FPM101"}, {"cat": "Preparation and Cooking", "q": "Leftover cooked chicken soup was cooled properly and refrigerated. It will be reheated for hot holding at lunch. What is required?", "opts": ["Reheat it to 165\u00b0F within two hours, one time only", "Reheat it to 135\u00b0F within four hours, as often as needed", "Reheat it to 145\u00b0F within two hours, twice if needed", "Reheat it slowly in the hot-holding unit over the morning"], "ans": 0, "why": ["Correct. TCS food cooked and cooled on site must be reheated to 165\u00b0F within two hours for hot holding, and only once.", "135\u00b0F is too low for reheating leftovers, and repeated reheating is not allowed.", "145\u00b0F does not meet the reheating standard, and food may be reheated only once.", "Hot-holding equipment is for holding, not reheating; slow reheating keeps food in the danger zone."], "id": "FPM121"}, {"cat": "Cleaning and Sanitizing", "q": "What is the correct order for washing items in a three-compartment sink?", "opts": ["Wash, rinse, sanitize, air-dry", "Rinse, wash, sanitize, towel-dry", "Sanitize, wash, rinse, air-dry", "Wash, sanitize, rinse, towel-dry"], "ans": 0, "why": ["Correct: detergent wash removes soil, clean-water rinse removes detergent, sanitizer reduces pathogens, then items air-dry.", "Wrong: rinsing first does not replace detergent washing, and towel-drying can recontaminate sanitized items.", "Wrong: sanitizer applied before washing is blocked by food soil and detergent residue left afterward.", "Wrong: rinsing after sanitizing removes the sanitizer, and towels can transfer microorganisms back onto items."], "id": "FPM141"}, {"cat": "Cleaning and Sanitizing", "q": "A wiping cloth used to clean up raw meat juices should be handled how?", "opts": ["Kept separate from other wiping cloths", "Used next to wipe ready-to-eat food areas", "Rinsed once and returned to general use", "Stored in the same solution as all cloths"], "ans": 0, "why": ["Correct: cloths used on raw animal food areas must be kept separate to prevent cross-contamination.", "Wrong: using that cloth on ready-to-eat areas can transfer raw meat pathogens directly to food.", "Wrong: a quick rinse does not sanitize a cloth heavily contaminated with raw meat juices.", "Wrong: mixing it with other cloths can contaminate the solution and every cloth stored in it."], "id": "FPM161"}, {"cat": "Facilities and Equipment", "q": "An air gap between a water supply outlet and a sink flood rim must be at least how large?", "opts": ["Twice the diameter, minimum 1 inch", "Exactly 6 inches in every installation", "Equal to the diameter of the pipe", "Half the diameter of the supply pipe"], "ans": 0, "why": ["Correct: the air gap must be at least twice the supply pipe diameter and not less than 1 inch.", "Wrong: 6 inches is the food storage height off the floor, not the air gap requirement.", "Wrong: one pipe diameter is not enough separation to reliably prevent back-siphonage.", "Wrong: half a diameter leaves the outlet far too close to potentially contaminated water."], "id": "FPM181"}, {"cat": "Facilities and Equipment", "q": "What supplies must be available at every handwashing sink?", "opts": ["Dish detergent and a scrub brush for nails", "Paper towels only, with soap kept in storage", "Hand sanitizer and a shared cloth towel", "Soap, single-use towels or air dryer, and trash bin"], "ans": 3, "why": ["Wrong: dish detergent and shared brushes are not approved handwashing supplies for sinks.", "Wrong: soap must be at the sink; storing it elsewhere means employees wash without it.", "Wrong: sanitizer never replaces handwashing, and shared towels spread microorganisms.", "Correct: hand sinks need soap, a hygienic drying method, a waste container, and a handwash sign."], "id": "FPM196"}];
+const SAMPLE=true;
+const NEED={"Management of Food Safety": 8, "Hygiene and Health": 12, "Receiving and Storage": 13, "Preparation and Cooking": 15, "Service and Display": 8, "Cleaning and Sanitizing": 12, "Facilities and Equipment": 12};
+const app=document.getElementById('app');
+let mode=null,queue=[],idx=0,answers=[],timer=null,secondsLeft=0,misses=[];
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function home(){
+ clearInterval(timer);
+ let best=localStorage.getItem('fpm-best');
+ app.innerHTML=`<div class="card"><h1>Food Protection Manager Exam Practice Trainer</h1>
+ <p>Built to FDA Food Code topics tested on accredited Food Protection Manager exams — management, hygiene, receiving and storage, preparation and cooking, service, cleaning and sanitizing, facilities. Original practice questions, not real test questions and not affiliated with ServSafe or the National Restaurant Association.</p>
+ <p class="muted">Real exam: 90 questions (80 scored + 10 pilot), 70% — 56 of 80 — to pass, 2 hours. ${SAMPLE?'This free sample has 10 questions.':'This trainer has 100 questions.'} ${best?('Your best pre-test: '+esc(best)+'/80.'):''}</p>
+ ${SAMPLE?`<button class="btn" onclick="startSample()">Start the 10-question sample</button>`:
+ `<button class="btn" onclick="startPretest()">Timed pre-test — 80 questions, 2 hours<span style="display:block;font-weight:400">Scored like the real exam: 56 of 80 (70%) to pass</span></button>
+ <button class="btn btn-ghost" onclick="startPractice()">Practice all 200 questions</button>
+ ${Object.keys(NEED).map(c=>`<button class="btn btn-ghost" onclick="startCat('${c}')">${c} practice</button>`).join('')}`}
+ </div>`;
+}
+function startSample(){mode='sample';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startPractice(){mode='practice';queue=shuffle(BANK);idx=0;answers=[];showQ()}
+function startCat(c){mode='practice';queue=shuffle(BANK.filter(b=>b.cat===c));idx=0;answers=[];showQ()}
+function startPretest(){
+ mode='pretest';queue=[];
+ for(const c in NEED){queue=queue.concat(shuffle(BANK.filter(b=>b.cat===c)).slice(0,NEED[c]))}
+ queue=shuffle(queue);idx=0;answers=[];secondsLeft=120*60;
+ clearInterval(timer);timer=setInterval(()=>{secondsLeft--;let t=document.getElementById('timer');if(t)t.textContent=fmt(secondsLeft);if(secondsLeft<=0){clearInterval(timer);finish()}},1000);
+ showQ();
+}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function showQ(){
+ if(idx>=queue.length)return finish();
+ const b=queue[idx];
+ app.innerHTML=`<div class="card"><div class="progress">${mode==='pretest'?'Pre-test':'Practice'} · Question ${idx+1} of ${queue.length} · ${esc(b.cat)} ${mode==='pretest'?'· <span class="timer" id="timer">'+fmt(secondsLeft)+'</span>':''}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,j)=>`<button class="opt" onclick="pick(${j})"><b>${'ABCD'[j]}.</b> ${esc(o)}</button>`).join('')}
+ </div>`;
+}
+function pick(j){
+ const b=queue[idx];answers.push({b,picked:j});
+ if(mode==='pretest'){idx++;showQ();return}
+ const right=j===b.ans;
+ app.innerHTML=`<div class="card"><div class="progress">Question ${idx+1} of ${queue.length} · ${esc(b.cat)}</div>
+ <div class="qtext">${esc(b.q)}</div>
+ ${b.opts.map((o,k)=>`<button class="opt ${k===b.ans?'correct':(k===j?'wrong':'')}" disabled><b>${'ABCD'[k]}.</b> ${esc(o)}</button>`).join('')}
+ <div class="feedback ${right?'good':'bad'}"><b>${right?'Correct.':'Not quite — correct answer is '+'ABCD'[b.ans]+'.'}</b>
+ ${b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>
+ <button class="btn" onclick="idx++;showQ()">${idx+1>=queue.length?'See results':'Next question'}</button></div>`;
+}
+function finish(){
+ clearInterval(timer);
+ const done=answers.length,score=answers.filter(a=>a.picked===a.b.ans).length;
+ misses=answers.filter(a=>a.picked!==a.b.ans);
+ if(mode==='pretest'){let best=+localStorage.getItem('fpm-best')||0;if(score>best)localStorage.setItem('fpm-best',score)}
+ let cats={};
+ answers.forEach(a=>{cats[a.b.cat]=cats[a.b.cat]||[0,0];cats[a.b.cat][1]++;if(a.picked===a.b.ans)cats[a.b.cat][0]++});
+ app.innerHTML=`<div class="card"><div class="score">${score} / ${done}</div>
+ <p style="text-align:center">${mode==='pretest'?(score>=56?'Passing score — 56 of 80 (70%) is the real pass line.':'Below the pass line — 56 of 80 needed. Review your misses below.'):'Practice complete.'}</p>
+ <table><tr><th>Category</th><th>Score</th></tr>
+ ${Object.keys(cats).map(c=>`<tr><td>${esc(c)}</td><td>${cats[c][0]} / ${cats[c][1]}</td></tr>`).join('')}</table>
+ ${misses.length?`<button class="btn" onclick="retryMisses()">Retry my ${misses.length} missed question${misses.length>1?'s':''}</button>`:''}
+ <button class="btn btn-ghost" onclick="home()">Back to start</button></div>
+ ${misses.map(a=>`<div class="card"><div class="progress">${esc(a.b.cat)}</div><div class="qtext">${esc(a.b.q)}</div>
+ <p>You picked <b>${'ABCD'[a.picked]}. ${esc(a.b.opts[a.picked])}</b><br>Correct: <b>${'ABCD'[a.b.ans]}. ${esc(a.b.opts[a.b.ans])}</b></p>
+ ${a.b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>`).join('')}`;
+}
+function retryMisses(){mode='practice';queue=shuffle(misses.map(a=>a.b));idx=0;answers=[];showQ()}
+home();
+</script></body></html>
