@@ -17,10 +17,10 @@
 <h1>NCLEX-RN Practice — Free Sample</h1>
 <p>10 original questions from the full 200-question trainer, built to the official 2026 NCLEX-RN test plan. Includes prioritization and select-all-that-apply, with an explanation for every option.</p>
 <p class="small muted">Independent study tool. Original practice questions, not real, recalled, or official NCLEX items. Not affiliated with NCSBN or Pearson VUE.</p>
-<button class="btn" id="btnStart">Start the 10-question sample</button><a href="https://ko-fi.com/s/3e8a0cb0de?utm_source=nclex-rn-sample&utm_medium=buy-button-start&utm_campaign=PR-NCLEXRN-CONVERSION-20261215" target="_blank" rel="noopener" style="display:block;text-align:center;background:#16794b;color:#fff;font-weight:800;padding:15px 16px;border-radius:12px;text-decoration:none;margin:12px 0;font-size:17px;line-height:1.35">Get the full NCLEX-RN trainer — 200 questions, $15 once<span style="display:block;font-weight:400;font-size:14px">One-time payment on Ko-fi · works offline</span></a>
+<button class="btn" id="btnStart">Start the 10-question sample</button><a href="https://ko-fi.com/s/3e8a0cb0de?utm_source=nclex-rn-sample&utm_medium=buy-button-start&utm_campaign=PR-NCLEXRN-CONVERSION-20261215" data-nclex-event="NCLEX_START_BUY" target="_blank" rel="noopener" style="display:block;text-align:center;background:#16794b;color:#fff;font-weight:800;padding:15px 16px;border-radius:12px;text-decoration:none;margin:12px 0;font-size:17px;line-height:1.35">Get the full NCLEX-RN trainer — 200 questions, $15 once<span style="display:block;font-weight:400;font-size:14px">One-time payment on Ko-fi · works offline</span></a>
 </section>
 <section class="view" id="view-quiz"><p class="progress" id="quizProgress"></p><div class="story" id="quizStory" hidden></div><p class="qtext" id="quizQ"></p><p class="small muted" id="quizHint"></p><div id="quizOpts"></div><button class="btn" id="btnCheck" hidden>Check answer</button><div class="feedback" id="quizFeedback" aria-live="polite" hidden></div><button class="btn" id="btnNext" hidden>Next</button></section>
-<section class="view" id="view-done"><h1>Sample finished</h1><p class="score-big" id="doneScore"></p><div class="card"><p>The full trainer has <strong>200 questions</strong> in test-plan proportions, an 85-question timed pre-test scored by area, a full review of every question you miss, study mode by area, and a misses deck. Works offline, no sign-up.</p></div><a href="https://ko-fi.com/s/3e8a0cb0de?utm_source=nclex-rn-sample&utm_medium=buy-button-finish&utm_campaign=PR-NCLEXRN-CONVERSION-20261215" target="_blank" rel="noopener" style="display:block;text-align:center;background:#16794b;color:#fff;font-weight:800;padding:15px 16px;border-radius:12px;text-decoration:none;margin:12px 0;font-size:17px;line-height:1.35">Get the full NCLEX-RN trainer — 200 questions, $15 once<span style="display:block;font-weight:400;font-size:14px">One-time payment on Ko-fi · works offline</span></a><button class="btn btn-ghost" id="btnAgain">Try the sample again</button></section>
+<section class="view" id="view-done"><h1>Sample finished</h1><p class="score-big" id="doneScore"></p><div class="card"><p>The full trainer has <strong>200 questions</strong> in test-plan proportions, an 85-question timed pre-test scored by area, a full review of every question you miss, study mode by area, and a misses deck. Works offline, no sign-up.</p></div><a href="https://ko-fi.com/s/3e8a0cb0de?utm_source=nclex-rn-sample&utm_medium=buy-button-finish&utm_campaign=PR-NCLEXRN-CONVERSION-20261215" data-nclex-event="NCLEX_FINISH_BUY" target="_blank" rel="noopener" style="display:block;text-align:center;background:#16794b;color:#fff;font-weight:800;padding:15px 16px;border-radius:12px;text-decoration:none;margin:12px 0;font-size:17px;line-height:1.35">Get the full NCLEX-RN trainer — 200 questions, $15 once<span style="display:block;font-weight:400;font-size:14px">One-time payment on Ko-fi · works offline</span></a><button class="btn btn-ghost" id="btnAgain">Try the sample again</button></section>
 </main>
 <script>
 "use strict";
@@ -54,6 +54,20 @@ $("btnStart").addEventListener("click",start);
 $("btnAgain").addEventListener("click",start);
 $("btnCheck").addEventListener("click",grade);
 $("btnNext").addEventListener("click",()=>{idx++;render()});
+</script>
+<script>
+/* Pass Ready NCLEX conversion counters (2026-12-15 experiment): aggregate counts only.
+   No cookies, no personal data in the request; one count per event per browser session. */
+(function(){try{
+var NS="passready-nclexrn-20261215";
+function track(ev){try{
+if(navigator.webdriver)return;
+try{var k="pr-"+ev;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}
+fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+ev,{mode:"cors",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(function(){});
+}catch(e){}}
+track("NCLEX_SAMPLE_VIEW");
+document.querySelectorAll("[data-nclex-event]").forEach(function(a){a.addEventListener("click",function(){track(a.getAttribute("data-nclex-event"))})});
+}catch(e){}})();
 </script>
 </body>
 </html>
