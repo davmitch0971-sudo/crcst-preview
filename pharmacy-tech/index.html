@@ -30,7 +30,7 @@ function home(){
  app.innerHTML=`<div class="card"><h1>Pharmacy Technician (PTCE) Trainer</h1>
  <p>Built to the official PTCB content outline effective January 6, 2026 — Medications 35%, Patient Safety & Quality Assurance 23.75%, Order Entry & Processing 22.5%, Federal Requirements 18.75%. Original practice questions, not real test questions.</p>
  <p class="muted">Real PTCE: 90 questions (80 scored, 10 unscored), 1 hour 50 minutes, pass at scaled score 1,400 (range 1,000-1,600). ${SAMPLE?'This free sample has 10 questions.':'This trainer has 200 questions.'} ${best?('Your best pre-test: '+esc(best)+'/90.'):''}</p>
- ${SAMPLE?`<button class="btn" onclick="startSample()">Start the 10-question sample</button>`:
+ ${SAMPLE?`<button class="btn" onclick="startSample()">Start the 10-question sample</button><a href="https://ko-fi.com/s/ffb91d0961" target="_blank" rel="noopener" style="display:block;text-align:center;background:#16794b;color:#fff;font-weight:800;padding:15px 16px;border-radius:12px;text-decoration:none;margin:12px 0;font-size:17px;line-height:1.35">Get the full Pharmacy Technician (PTCE) trainer — 200 questions, $19 once<span style="display:block;font-weight:400;font-size:14px">One-time payment on Ko-fi · works offline</span></a>`:
  `<button class="btn" onclick="startPretest()">Timed pre-test — 90 questions, 110 minutes<span style="display:block;font-weight:400">Same length and blueprint mix as the real test</span></button>
  <button class="btn btn-ghost" onclick="startPractice()">Practice all 200 questions</button>
  ${Object.keys(NEED).map(c=>`<button class="btn btn-ghost" onclick="startCat('${c}')">${c} practice</button>`).join('')}`}
@@ -78,7 +78,7 @@ function finish(){
  <table><tr><th>Category</th><th>Score</th></tr>
  ${Object.keys(cats).map(c=>`<tr><td>${esc(c)}</td><td>${cats[c][0]} / ${cats[c][1]}</td></tr>`).join('')}</table>
  ${misses.length?`<button class="btn" onclick="retryMisses()">Retry my ${misses.length} missed question${misses.length>1?'s':''}</button>`:''}
- <button class="btn btn-ghost" onclick="home()">Back to start</button></div>
+ <a href="https://ko-fi.com/s/ffb91d0961" target="_blank" rel="noopener" style="display:block;text-align:center;background:#16794b;color:#fff;font-weight:800;padding:15px 16px;border-radius:12px;text-decoration:none;margin:12px 0;font-size:17px;line-height:1.35">Get the full Pharmacy Technician (PTCE) trainer — 200 questions, $19 once<span style="display:block;font-weight:400;font-size:14px">One-time payment on Ko-fi · works offline</span></a><button class="btn btn-ghost" onclick="home()">Back to start</button></div>
  ${misses.map(a=>`<div class="card"><div class="progress">${esc(a.b.cat)}</div><div class="qtext">${esc(a.b.q)}</div>
  <p>You picked <b>${'ABCD'[a.picked]}. ${esc(a.b.opts[a.picked])}</b><br>Correct: <b>${'ABCD'[a.b.ans]}. ${esc(a.b.opts[a.b.ans])}</b></p>
  ${a.b.why.map((w,k)=>`<p><b>${'ABCD'[k]}:</b> ${esc(w)}</p>`).join('')}</div>`).join('')}`;

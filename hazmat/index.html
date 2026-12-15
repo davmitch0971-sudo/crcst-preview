@@ -20,7 +20,7 @@ function home(){clearInterval(timer);app.innerHTML=`<span class="badge">CDL H EN
 ${SAMPLE?'<div class="card"><b>Free sample:</b> 10 questions with full explanations.</div>':`<div class="card"><b>${BANK.length} questions</b> across 6 topic areas. Every answer explained — right answer and why each wrong option is wrong.</div>
 <button class="primary" onclick="startPre()">Start 30-question pre-test (45-minute trainer timer)</button>
 <button onclick="startPractice()">Practice all ${BANK.length} questions with instant explanations</button>`}
-${SAMPLE?'<button class="primary" onclick="startPractice()">Start the 10-question sample</button>':''}
+${SAMPLE?'<button class="primary" onclick="startPractice()">Start the 10-question sample</button><a href="https://ko-fi.com/s/1184517486" target="_blank" rel="noopener" style="display:block;text-align:center;background:#16794b;color:#fff;font-weight:800;padding:15px 16px;border-radius:12px;text-decoration:none;margin:12px 0;font-size:17px;line-height:1.35">Get the full Hazmat endorsement trainer — 100 questions, $15 once<span style="display:block;font-weight:400;font-size:14px">One-time payment on Ko-fi · works offline</span></a>':''}
 <div class="card"><b>Topic areas</b><table>${Object.entries(QUOTA).map(([c,n])=>`<tr><td>${esc(c)}</td><td>${BANK.filter(x=>x.cat===c).length} in bank · ${n} on pre-test</td></tr>`).join('')}</table></div>`}
 function startPractice(){mode='practice';queue=shuffle(BANK);idx=0;answers={};showQ()}
 function startPre(){mode='pre';queue=[];for(const[c,n]of Object.entries(QUOTA))queue.push(...shuffle(BANK.filter(x=>x.cat===c)).slice(0,n));queue=shuffle(queue);idx=0;answers={};left=45*60;clearInterval(timer);timer=setInterval(()=>{left--;const t=document.getElementById('timer');if(t)t.textContent=fmt(left);if(left<=0){clearInterval(timer);finish()}},1000);showQ()}
@@ -45,7 +45,7 @@ app.innerHTML=`<h1>Your score: ${right.length} / ${queue.length} (${pct}%)</h1>
 <p class="sub">${mode==='pre'?(pct>=80?'That is at or above the 80% pass mark. Keep drilling your weak topics below.':'Below the 80% pass mark (24 of 30). Review every miss below, then retake.'):'Practice round complete. Review your misses below.'}</p>
 <div class="card"><b>By topic</b><table>${Object.entries(cats).map(([c,v])=>`<tr><td>${esc(c)}</td><td>${v[0]} / ${v[1]}</td></tr>`).join('')}</table></div>
 ${misses.length?`<button class="primary" onclick="retry()">Retry only my ${misses.length} misses</button>`:''}
-<button onclick="home()">Back to home</button>
+<a href="https://ko-fi.com/s/1184517486" target="_blank" rel="noopener" style="display:block;text-align:center;background:#16794b;color:#fff;font-weight:800;padding:15px 16px;border-radius:12px;text-decoration:none;margin:12px 0;font-size:17px;line-height:1.35">Get the full Hazmat endorsement trainer — 100 questions, $15 once<span style="display:block;font-weight:400;font-size:14px">One-time payment on Ko-fi · works offline</span></a><button onclick="home()">Back to home</button>
 <h2>Review ${misses.length?'— every question you missed':'— perfect round 🎉'}</h2>
 ${misses.map(q=>`<div class="card"><p class="meta">${esc(q.cat)}</p><p><b>${esc(q.q)}</b></p>
 <p>Your answer: ${answers[q.id]===undefined?'— (no answer)':'ABC'[answers[q.id]]+'. '+esc(q.opts[answers[q.id]])}<br>Correct: ${'ABC'[q.ans]}. ${esc(q.opts[q.ans])}</p>
