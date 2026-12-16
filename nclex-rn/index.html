@@ -56,17 +56,32 @@ $("btnCheck").addEventListener("click",grade);
 $("btnNext").addEventListener("click",()=>{idx++;render()});
 </script>
 <script>
-/* Pass Ready NCLEX conversion counters (2026-12-15 experiment): aggregate counts only.
-   No cookies, no personal data in the request; one count per event per browser session. */
+/* Pass Ready NCLEX conversion counters (2026-12-15 experiment, tracking fix 2026-12-15 night):
+   aggregate counts only, no cookies, no personal data. One count per event per browser session,
+   marked only AFTER the counter confirms, with one retry, so a blocked/failed request is not lost.
+   Source attribution: utm_source=facebook -> _FB, no utm -> _DIRECT, other utm -> _OTHER,
+   stored for the session so buy clicks keep their source. ?pr_test=1 uses the TEST namespace
+   only (controlled tests never touch production counts). */
 (function(){try{
-var NS="passready-nclexrn-20261215";
-function track(ev){try{
-if(navigator.webdriver)return;
-try{var k="pr-"+ev;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}
-fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+ev,{mode:"cors",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(function(){});
+var q=new URLSearchParams(location.search);
+var TEST=q.get("pr_test")==="1";
+var NS=TEST?"passready-nclexrn-test-20261215":"passready-nclexrn-20261215";
+var src=q.get("utm_source");
+var SRC=src==="facebook"?"FB":(src?"OTHER":"DIRECT");
+try{if(q.get("utm_source"))sessionStorage.setItem("pr-src",SRC);else SRC=sessionStorage.getItem("pr-src")||SRC}catch(e){}
+function track(ev,attempt){try{
+if(navigator.webdriver&&!TEST)return;
+var k="pr-"+NS+"-"+ev;
+try{if(sessionStorage.getItem(k))return}catch(e){}
+fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+ev,{mode:"cors",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true})
+.then(function(r){if(r.ok){try{sessionStorage.setItem(k,"1")}catch(e){}}else if(!attempt)setTimeout(function(){track(ev,1)},2000)})
+.catch(function(){if(!attempt)setTimeout(function(){track(ev,1)},2000)});
 }catch(e){}}
-track("NCLEX_SAMPLE_VIEW");
-document.querySelectorAll("[data-nclex-event]").forEach(function(a){a.addEventListener("click",function(){track(a.getAttribute("data-nclex-event"))})});
+function trackSourced(ev){track(ev);track(ev+"_"+SRC)}
+trackSourced("NCLEX_SAMPLE_VIEW");
+document.querySelectorAll("[data-nclex-event]").forEach(function(a){a.addEventListener("click",function(){trackSourced(a.getAttribute("data-nclex-event"))})});
+var done=document.getElementById("view-done");
+if(done&&window.MutationObserver){new MutationObserver(function(){if(done.classList.contains("active"))trackSourced("NCLEX_SAMPLE_FINISH")}).observe(done,{attributes:true,attributeFilter:["class"]})}
 }catch(e){}})();
 </script>
 </body>
