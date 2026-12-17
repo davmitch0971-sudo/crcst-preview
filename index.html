@@ -71,7 +71,7 @@ a.btn{text-decoration:none}
     <p><strong>No sign-up, no card</strong> — just try it</p>
   </div>
   <button class="btn" id="btnStart">Start the free sample<span class="sub">10 questions, about 5 minutes</span></button>
-  <a class="btn btn-ghost" id="btnBuyHome" href="https://ko-fi.com/s/c7175afe7e" target="_blank" rel="noopener">Get the full app — 150 questions, $29 once<span class="sub">Timed mocks and a misses deck included</span></a>
+  <a class="btn btn-ghost" id="btnBuyHome" data-crcst-event="CRCST_BUY_CLICK_HOME" href="https://ko-fi.com/s/c7175afe7e" target="_blank" rel="noopener">Get the full app — 150 questions, $29 once<span class="sub">Timed mocks and a misses deck included</span></a>
 </section>
 
 <!-- QUIZ -->
@@ -91,7 +91,7 @@ a.btn{text-decoration:none}
   <h2>Sample finished</h2>
   <p class="score-big" id="doneScore"></p>
   <p class="center muted">The full app has 150 questions, timed mocks, and a misses deck that re-drills only what you got wrong.</p>
-  <a class="btn" id="btnBuyDone" href="https://ko-fi.com/s/c7175afe7e" target="_blank" rel="noopener">Get the full app — 150 questions, $29 once</a>
+  <a class="btn" id="btnBuyDone" data-crcst-event="CRCST_BUY_CLICK_DONE_SCREEN" href="https://ko-fi.com/s/c7175afe7e" target="_blank" rel="noopener">Get the full app — 150 questions, $29 once</a>
   <button class="btn btn-ghost" id="btnAgain">Take the sample again</button>
   <p class="center"><button class="linklike" id="btnDoneHome">Back to the start</button></p>
 </section>
@@ -173,10 +173,72 @@ $("btnQuizNext").addEventListener("click", () => {
 $("btnQuizQuit").addEventListener("click", () => show("view-home"));
 function finishQuiz(){
   $("doneScore").textContent = "You got " + quiz.right + " of " + QUESTIONS.length + " right";
+  document.dispatchEvent(new CustomEvent("crcst:finished"));
   quiz = null;
   show("view-done");
 }
 </script>
 <script type='text/javascript' src='https://storage.ko-fi.com/cdn/widget/Widget_2.js'></script><script type='text/javascript'>kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'O7Q82AYEIS');kofiwidget2.draw();</script>
+<script>
+/* Pass Ready CRCST sample counters (Abacus, free): aggregate counts only, no cookies, no personal data.
+   Events are sample views/finishes and OUTBOUND BUY-CLICKS only. A buy click is NOT a purchase;
+   verified purchases are recorded only from Ko-fi/PayPal payment evidence, never from these counters.
+   Exactly 4 event types, each with base + _FB/_DIRECT/_OTHER keys (16 keys total):
+   CRCST_SAMPLE_VIEW, CRCST_SAMPLE_FINISH, CRCST_BUY_CLICK_HOME, CRCST_BUY_CLICK_DONE_SCREEN.
+   One count per event per browser session, marked only AFTER the counter confirms, with one retry.
+   Each event has its own in-flight lock, set before fetch and cleared on success or failure,
+   so repeated callbacks cannot send duplicate requests while one is still pending.
+   Attribution (FIRST landing source, preserved for the whole session so revisits and buy clicks keep it):
+     utm_source=facebook (any case) -> _FB; other utm_source -> _OTHER;
+     no utm_source but facebook.com referrer -> _FB; other referrer -> _OTHER; neither -> _DIRECT.
+   Campaign/creative from incoming utm_campaign/utm_content are stored for the session and written
+   onto buy-link UTMs at click time (utm_source = landing source). Aggregate counters only:
+   no per-visit timestamp/campaign/creative/Product ID is stored by Abacus.
+   ?pr_test=1 uses the TEST namespace only; normal mode uses the production namespace only.
+   sessionStorage attribution keys are likewise separated (pr-crcst-test-* vs pr-crcst-prod-*),
+   so a test session can never read/write production attribution or vice versa.
+   A 404 on /get/ means NOT AVAILABLE / no event yet, never a measured zero. */
+(function(){try{
+var q=new URLSearchParams(location.search);
+var TEST=q.get("pr_test")==="1";
+var NS=TEST?"passready-crcst-test-20261217":"passready-crcst-20261217";
+var SK=TEST?"pr-crcst-test-":"pr-crcst-prod-";
+var src=(q.get("utm_source")||"").toLowerCase();
+var ref=(document.referrer||"").toLowerCase();
+var SRC=src?(src==="facebook"||src==="fb"?"FB":"OTHER"):(/(^|\.)facebook\.com\//.test(ref)?"FB":(ref?"OTHER":"DIRECT"));
+var CAMP=q.get("utm_campaign")||"", CREATIVE=q.get("utm_content")||"";
+try{
+  var storedSrc=sessionStorage.getItem(SK+"src");
+  if(storedSrc==="FB"||storedSrc==="DIRECT"||storedSrc==="OTHER"){SRC=storedSrc}
+  else{sessionStorage.setItem(SK+"src",SRC)}
+  var storedCamp=sessionStorage.getItem(SK+"campaign");
+  if(storedCamp){CAMP=storedCamp}
+  else{CAMP=CAMP||"PR-CRCST-VALIDATION-20261217";sessionStorage.setItem(SK+"campaign",CAMP)}
+  var storedCreative=sessionStorage.getItem(SK+"creative");
+  if(storedCreative){CREATIVE=storedCreative}
+  else{CREATIVE=CREATIVE||"CRCST-VAL-01";sessionStorage.setItem(SK+"creative",CREATIVE)}
+}catch(e){CAMP=CAMP||"PR-CRCST-VALIDATION-20261217";CREATIVE=CREATIVE||"CRCST-VAL-01"}
+var INFLIGHT={};
+function track(ev,attempt){try{
+if(navigator.webdriver&&!TEST)return;
+var k="pr-"+NS+"-"+ev;
+try{if(sessionStorage.getItem(k))return}catch(e){}
+if(INFLIGHT[ev])return;
+INFLIGHT[ev]=1;
+var p;
+try{p=fetch("https://abacus.jasoncameron.dev/hit/"+NS+"/"+ev,{mode:"cors",cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true})}
+catch(e){delete INFLIGHT[ev];if(!attempt)setTimeout(function(){track(ev,1)},2000);return}
+p.then(function(r){if(r.ok){try{sessionStorage.setItem(k,"1")}catch(e){}delete INFLIGHT[ev]}else{delete INFLIGHT[ev];if(!attempt)setTimeout(function(){track(ev,1)},2000)}})
+.catch(function(){delete INFLIGHT[ev];if(!attempt)setTimeout(function(){track(ev,1)},2000)});
+}catch(e){}}
+function trackSourced(ev){track(ev);track(ev+"_"+SRC)}
+trackSourced("CRCST_SAMPLE_VIEW");
+document.addEventListener("click",function(e){var a=e.target.closest?e.target.closest("[data-crcst-event]"):null;if(!a)return;
+try{var u=new URL(a.href);u.searchParams.set("utm_source",SRC==="FB"?"facebook":SRC.toLowerCase());
+u.searchParams.set("utm_campaign",CAMP);u.searchParams.set("utm_content",CREATIVE);a.href=u.toString()}catch(err){}
+trackSourced(a.getAttribute("data-crcst-event"))});
+document.addEventListener("crcst:finished",function(){trackSourced("CRCST_SAMPLE_FINISH")});
+}catch(e){}})();
+</script>
 </body>
 </html>
